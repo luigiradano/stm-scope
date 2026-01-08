@@ -26,7 +26,7 @@ CFLAGS := -Wall -Wextra -std=c11 -I$(INC_DIR)
 
 # SDL2 flags
 CFLAGS += $(shell sdl2-config --cflags)
-LDFLAGS := $(shell sdl2-config --libs)
+LDFLAGS := $(shell sdl2-config --libs) -lSDL2_ttf -lm
 
 # CSerialPort flags (conditionally added)
 ifeq ($(USE_CSERIAL),1)

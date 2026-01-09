@@ -1,5 +1,5 @@
 # Compiler
-CC := gcc
+CC := g++
 
 # Directories
 SRC_DIR := src
@@ -10,7 +10,7 @@ OBJ_DIR := obj
 TARGET := app
 
 # Optional CSerialPort root
-CSERIAL_DIR := /home/luigi/CSerialPort/
+CSERIAL_DIR := /home/luigi/CSerialPort
 
 # Enable CSerialPort (0 = disabled, 1 = enabled)
 USE_CSERIAL ?= 1
@@ -30,8 +30,9 @@ LDFLAGS := $(shell sdl2-config --libs) -lSDL2_ttf -lm
 
 # CSerialPort flags (conditionally added)
 ifeq ($(USE_CSERIAL),1)
-	CFLAGS += -I$(CSERIAL_DIR)/include
-	LDFLAGS += -L$(CSERIAL_DIR)/lib
+	CFLAGS += -I$(CSERIAL_DIR)/bindings/c/
+	LDFLAGS += -L$(CSERIAL_DIR)/bindings/c/bin/lib/ -lcserialport
+
 endif
 
 # Default target
